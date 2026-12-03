@@ -230,7 +230,11 @@ sources:
           - name: index
             description: A unique numeric row produced for every concurrent charge_id.
           - name: order_attribute
-            description: An array of name-value pairs of order attributes on the charge.
+            description: "[DEPRECATED] An array of name-value pairs of order attributes on the charge. Recharge is replacing this column with `name` and `value`."
+          - name: name
+            description: The name of the order attribute.
+          - name: value
+            description: The value of the order attribute.
           - name: _fivetran_synced
             description: "{{ doc('_fivetran_synced') }}"
 

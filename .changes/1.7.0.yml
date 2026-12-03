@@ -1,0 +1,19 @@
+version: 1.7.0
+schema_data_changes:
+  entries:
+  - models:
+    - stg_recharge__charge_order_attribute
+    change_type: New columns
+    old: null
+    new: "`name`, `value`"
+    is_breaking: false
+    notes: "Recharge is adding `name` and `value` to the `charge_order_attribute` source table. The package now passes them through so you can read each order attribute without parsing JSON. Both columns are null until Recharge finishes re-syncing your connection."
+  - models:
+    - stg_recharge__charge_order_attribute
+    change_type: Deprecated column
+    old: "`order_attribute`"
+    new: "`order_attribute` (deprecated)"
+    is_breaking: false
+    notes: "Recharge is deprecating the `order_attribute` JSON column. We keep it in the staging model for now. Switch to `name` and `value` once your connection re-syncs."
+bug_fixes:
+- description: Fixes integer division in `active_months` in `recharge__customer_details` and `active_months_to_date` in `recharge__customer_daily_rollup` on Postgres and Redshift. Both columns now return fractional months on all warehouses, so customers in their first 30 days no longer get `0` and null `*_monthly_average` values.

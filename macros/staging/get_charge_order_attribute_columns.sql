@@ -4,7 +4,9 @@
 {% set columns = [
     {"name": "charge_id", "datatype": dbt.type_int()},
     {"name": "index", "datatype": dbt.type_int()},
-    {"name": "order_attribute", "datatype": dbt.type_string()}
+    {"name": "order_attribute", "datatype": dbt.type_string()},
+    {"name": "name", "datatype": dbt.type_string()},
+    {"name": "value", "datatype": dbt.type_string()}
 ] %}
 
 {{ return(columns) }}

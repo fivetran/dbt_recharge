@@ -24,7 +24,9 @@ final as (
         source_relation,
         charge_id,
         index,
-        order_attribute
+        order_attribute,
+        name,
+        value
     from fields
 )
 
