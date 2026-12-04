@@ -2,18 +2,23 @@ version: 1.7.0
 schema_data_changes:
   entries:
   - models:
-    - stg_recharge__charge_order_attribute
-    change_type: New columns
-    old: null
+    - '[stg_recharge__charge_order_attribute](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.stg_recharge__charge_order_attribute)'
+    change_type: New field/model
     new: "`name`, `value`"
     is_breaking: false
     notes: "Recharge is adding `name` and `value` to the `charge_order_attribute` source table. The package now passes them through so you can read each order attribute without parsing JSON. Both columns are null until Recharge finishes re-syncing your connection."
   - models:
-    - stg_recharge__charge_order_attribute
-    change_type: Deprecated column
+    - '[stg_recharge__charge_order_attribute](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.stg_recharge__charge_order_attribute)'
+    change_type: Changed field/model
     old: "`order_attribute`"
     new: "`order_attribute` (deprecated)"
     is_breaking: false
     notes: "Recharge is deprecating the `order_attribute` JSON column. We keep it in the staging model for now. Switch to `name` and `value` once your connection re-syncs."
-bug_fixes:
-- description: Fixes integer division in `active_months` in `recharge__customer_details` and `active_months_to_date` in `recharge__customer_daily_rollup` on Postgres and Redshift. Both columns now return fractional months on all warehouses, so customers in their first 30 days no longer get `0` and null `*_monthly_average` values.
+  - models:
+    - '[recharge__customer_details](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.recharge__customer_details)'
+    - '[recharge__customer_daily_rollup](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.recharge__customer_daily_rollup)'
+    change_type: Changed field/model
+    old: "`active_months` and `active_months_to_date` returned whole months on Postgres and Redshift"
+    new: "`active_months` and `active_months_to_date` return fractional months on all warehouses"
+    is_breaking: false
+    notes: "Fixes integer division on Postgres and Redshift. Values in these columns and in the `*_monthly_average` columns change on those two warehouses. Customers in their first 30 days no longer get `0` and null monthly averages."
