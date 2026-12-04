@@ -13,13 +13,14 @@ schema_data_changes:
       your connection.
   - models:
     - '[stg_recharge__charge_order_attribute](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.stg_recharge__charge_order_attribute)'
-    change_type: Changed field/model
+    change_type: Deprecated field
     old: '`order_attribute`'
-    new: '`order_attribute` (deprecated)'
+    new: Field now marked as deprecated.
     is_breaking: false
-    notes: Recharge is deprecating the `order_attribute` JSON column. We keep it in
-      the staging model for now. Switch to `name` and `value` once your connection
-      re-syncs.
+    notes: Starting December 9, 2026, Recharge replaces the `order_attribute` JSON
+      column with `name` and `value`. `order_attribute` is null for connections that
+      have migrated to the new schema, so use `name` and `value` instead. We plan to
+      remove `order_attribute` in a future release.
   - models:
     - '[recharge__customer_details](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.recharge__customer_details)'
     - '[recharge__customer_daily_rollup](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.recharge__customer_daily_rollup)'

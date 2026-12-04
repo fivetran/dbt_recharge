@@ -24,7 +24,7 @@ final as (
         source_relation,
         charge_id,
         index,
-        order_attribute,
+        order_attribute, -- [DEPRECATED] use name and value instead
         name,
         value
     from fields

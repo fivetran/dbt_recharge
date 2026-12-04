@@ -230,7 +230,7 @@ sources:
           - name: index
             description: A unique numeric row produced for every concurrent charge_id.
           - name: order_attribute
-            description: "[DEPRECATED] An array of name-value pairs of order attributes on the charge. Recharge is replacing this column with `name` and `value`."
+            description: "[DEPRECATED] This column is deprecated as of December 2026. An array of name-value pairs of order attributes on the charge. Recharge is replacing this column with `name` and `value`."
           - name: name
             description: The name of the order attribute.
           - name: value
