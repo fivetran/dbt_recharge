@@ -19,8 +19,8 @@ schema_data_changes:
     is_breaking: false
     notes: Starting December 9, 2026, Recharge replaces the `order_attribute` JSON
       column with `name` and `value`. `order_attribute` is null for connections that
-      have migrated to the new schema, so use `name` and `value` instead. We plan to
-      remove `order_attribute` in a future release.
+      have migrated to the new schema, so use `name` and `value` instead. We plan
+      to remove `order_attribute` in a future release.
   - models:
     - '[recharge__customer_details](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.recharge__customer_details)'
     - '[recharge__customer_daily_rollup](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.recharge__customer_daily_rollup)'
