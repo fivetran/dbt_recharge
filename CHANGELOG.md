@@ -1,3 +1,19 @@
+# dbt_recharge v1.7.0
+
+[PR #58](https://github.com/fivetran/dbt_recharge/pull/58) includes the following updates:
+
+## Schema/Data Change
+**3 total changes • 0 possible breaking changes**
+
+| Data Model(s) | Change type | Old | New | Notes |
+| ------------- | ----------- | --- | --- | ----- |
+| [stg_recharge__charge_order_attribute](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.stg_recharge__charge_order_attribute) | New field/model |  | `name`, `value` | Recharge is adding `name` and `value` to the `charge_order_attribute` source table. The package now passes them through so you can read each order attribute without parsing JSON. Both columns are null until Recharge finishes re-syncing your connection. |
+| [stg_recharge__charge_order_attribute](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.stg_recharge__charge_order_attribute) | Changed field/model | `order_attribute` | `order_attribute` (deprecated) | Recharge is deprecating the `order_attribute` JSON column. We keep it in the staging model for now. Switch to `name` and `value` once your connection re-syncs. |
+| [recharge__customer_details](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.recharge__customer_details)<br>[recharge__customer_daily_rollup](https://fivetran.github.io/dbt_recharge/#!/model/model.recharge.recharge__customer_daily_rollup) | Changed field/model | `active_months` and `active_months_to_date` returned whole months on Postgres and Redshift | `active_months` and `active_months_to_date` return fractional months on all warehouses | Fixes integer division on Postgres and Redshift. Values in these columns and in the `*_monthly_average` columns change on those two warehouses. Customers in their first 30 days no longer get `0` and null monthly averages. |
+
+## Contributors
+- [@porkedchop](https://github.com/porkedchop) ([PR #55](https://github.com/fivetran/dbt_recharge/pull/55)) — Bishop Kammeraad: Reported the integer division bug in `active_months` and opened a pull request with the fix.
+
 # dbt_recharge v1.6.0
 
 [PR #56](https://github.com/fivetran/dbt_recharge/pull/56) includes the following updates:
